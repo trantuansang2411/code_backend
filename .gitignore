@@ -13,3 +13,4 @@ yarn-error.log*
 *.swp
 *.swo
 crypto_dw_backup.sql
+*.rar

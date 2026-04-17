@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import { initializeDatabase, closeDatabase } from './config/database.js';
 import { config } from './config/env.js';
 import marketRoutes from './routes/marketRoutes.js';
+import topCoinRoutes from './routes/topCoinRoutes.js';
 
 // Fix BigInt serialization for JSON (Prisma returns BigInt for sum, count, and BigInt columns)
 BigInt.prototype.toJSON = function () {
@@ -27,6 +28,7 @@ app.use((req, res, next) => {
 
 // ★ Routes - 3 API chính nằm trong /api/market
 app.use('/api/market', marketRoutes);
+app.use('/api/top-coins', topCoinRoutes);
 
 // Root route
 app.get('/', (req, res) => {
@@ -40,6 +42,8 @@ app.get('/', (req, res) => {
             symbols: 'GET /api/market/symbols',
             intervals: 'GET /api/market/intervals',
             health: 'GET /api/market/health',
+            topCoins: 'GET /api/top-coins',
+            topCoinDetail: 'GET /api/top-coins/:symbol_code',
         },
     });
 });

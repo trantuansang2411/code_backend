@@ -104,3 +104,29 @@ model FactRawTrade {
   @@index([symbol_id, trade_time(sort: Desc)], name: "idx_trades_lookup")
   @@map("fact_raw_trades")
 }
+
+// ────────────────────────────────────────────────────
+// Mart Tables (mart_*)
+// ────────────────────────────────────────────────────
+
+/// Bảng top coins - hàng ngày, xếp hạng 1..10 theo tổng hợp nhiều chỉ số
+model MartTopCoin {
+  id                  BigInt   @id @default(autoincrement())
+  timeframe           String?  @db.VarChar(10)
+  rank                Int?
+  symbol_id           BigInt?
+  symbol_code         String?  @db.VarChar(20)
+  total_volume_quote  Decimal? @db.Decimal(30, 12)
+  total_num_trades    BigInt?
+  avg_taker_buy_ratio Decimal? @db.Decimal(10, 6)
+  bullish_ratio       Decimal? @db.Decimal(10, 6)
+  volume_trend        Decimal? @db.Decimal(10, 4)
+  money_flow          Decimal? @db.Decimal(30, 12)
+  whale_buy_ratio     Decimal? @db.Decimal(10, 6)
+  long_term_score     Decimal? @db.Decimal(10, 4)
+  signal              String?  @db.VarChar(20)
+  computed_at         DateTime?
+
+  @@index([timeframe, computed_at(sort: Desc)], name: "idx_mart_top_coins_lookup")
+  @@map("mart_top_coins")
+}
